@@ -1,0 +1,74 @@
+# ==========================================
+# StudyRoute - Git Ignore Configuration
+# ==========================================
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+*.jks
+*.p12
+*.pem
+*.key
+
+# Java and Maven build files
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+
+# Preserve Maven Wrapper
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Apache NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+nbactions.local.xml
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+logs/
+temp/
+
+# Database backups
+*.dump
+*.sql.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Testing and coverage reports
+coverage/
+surefire-reports/
+failsafe-reports/
+
+# Preserve empty project directories
+!.gitkeep
