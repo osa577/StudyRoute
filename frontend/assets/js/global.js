@@ -63,10 +63,20 @@
     header.querySelector('[data-preview-info]').addEventListener('click',()=>dialog.showModal());
     const toastRegion=document.querySelector('#toast-region');
     function notify(message) {
+        // Keep feedback visible without covering the workspace with a long stack.
+        const existing=[...toastRegion.children];
+        while(existing.length>=2){const candidate=existing.find(t=>!t.contains(document.activeElement));if(!candidate)break;candidate.remove();existing.splice(existing.indexOf(candidate),1);}
         const toast=document.createElement('div'); toast.className='toast';
         const text=document.createElement('span'); text.textContent=message;
         const close=document.createElement('button'); close.type='button'; close.setAttribute('aria-label','Dismiss notification'); close.innerHTML=icon('close');
-        close.addEventListener('click',()=>toast.remove()); toast.append(text,close); toastRegion.append(toast);
+        let timer;
+        const clear=()=>clearTimeout(timer);
+        const remove=()=>{clear();toast.remove();};
+        const schedule=()=>{clear();if(!toast.matches(':hover')&&!toast.contains(document.activeElement))timer=setTimeout(remove,6500);};
+        close.addEventListener('click',remove);
+        toast.addEventListener('pointerenter',clear);toast.addEventListener('pointerleave',schedule);
+        toast.addEventListener('focusin',clear);toast.addEventListener('focusout',()=>queueMicrotask(schedule));
+        toast.append(text,close);toastRegion.append(toast);schedule();
     }
     document.querySelectorAll('[data-icon]').forEach(el=>{ el.innerHTML=icon(el.dataset.icon); });
     window.StudyRouteUI=Object.freeze({icon,notify,openDialog:element=>element.showModal(),closeDialog:element=>element.close()});
