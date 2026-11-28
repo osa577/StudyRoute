@@ -1,6 +1,6 @@
 # StudyRoute — Prerequisite-Aware Learning Route Generator
 
-**Technical implementation and evaluation | Draft v1.0 | 28 November 2026**
+**Technical implementation and evaluation | Draft v1.1 | 28 November 2026**
 
 - Project: StudyRoute — An Intelligent Study Planning and Learning Path Tool
 - Coursework: Programming Data Structures and Algorithms (PDSA), NIBM HND Software Engineering
@@ -195,7 +195,7 @@ The following values are transcribed from the local benchmark terminal screensho
 
 The largest measured branching case generated a valid core learning route in a median 35.993 ms. The chain case took 30.430 ms. The core generator includes graph construction, sorting, readiness analysis and scope closure; it does not measure the full service's per-blocked-topic missing-ancestor analysis. Results generally increase for larger graphs but not monotonically at small sizes, plausibly due to JVM warm-up/optimization, allocation, garbage collection and operating-system activity. These measurements do not prove asymptotic complexity, establish a production SLA or compare against alternative data structures experimentally. Memory use was not measured; JVM heap flags are not memory consumption results. Cycle detection times here measure acyclic inputs; cyclic correctness was separately tested.
 
-The original summary and raw CSV files were generated locally as `route-generator-benchmark.csv` and `route-generator-benchmark-samples.csv` and the developer was instructed to preserve them in `docs/route-generator/benchmarks/`. The raw CSV contents have not been supplied for this draft. P95, minima, maxima and sample-level variability must be filled in from those original files, not estimated from the displayed medians.
+The original summary and raw CSV files were generated locally as `route-generator-benchmark.csv` and `route-generator-benchmark-samples.csv` and the developer was instructed to preserve them in `docs/route-generator/benchmarks/`. Both original CSVs have now been supplied. All 800 raw observations and 40 groups were checked; recalculated medians, nearest-rank P95, minima and maxima matched the summary exactly. See the [detailed performance analysis](benchmarks/route-generator-performance-analysis.md) for full statistics, charts and limitations. At 10,000 topics the chain P95 was 48.253 ms and the branching P95 was 46.356 ms; these are empirical percentiles, not production latency guarantees.
 
 ## 9. Reproduction
 
@@ -226,9 +226,9 @@ Open `http://localhost:8081/pages/route-generator.html` for mock mode or `/pages
 - Connect live subject/topic/prerequisite mutations and Java route generation through the real login and CSRF mechanism.
 - Integrate shared progress writing, including reopened prerequisites; never bypass ownership and locking rules.
 - Complete authenticated HTTP and browser end-to-end testing, full group regression testing, and review database migration/deletion policies.
-- Analyze the raw benchmark evidence and optionally profile the complete service, including the per-blocked-topic work.
+- Raw benchmark evidence has been analyzed. Optionally profile the complete service, including the per-blocked-topic work.
 - Review the private feature branch against this document before opening a pull request; do not merge provisional shared changes without team approval.
 
 ## 11. Evidence basis
 
-This draft uses the generated Java implementation files, SQL schema and benchmark source available in the development conversation, plus developer-provided local test and benchmark screenshots and status confirmations. It does not claim to have inspected the latest private GitHub branch or the raw CSVs. Review against the committed source before final coursework submission. No teammate implementation has been assumed complete.
+This draft uses the generated Java implementation files, SQL schema and benchmark source available in the development conversation, plus developer-provided local test and benchmark screenshots and status confirmations. The original summary and raw benchmark CSVs were also inspected for v1.1. It does not claim to have inspected the latest private GitHub branch. Review against the committed source before final coursework submission. No teammate implementation has been assumed complete.
