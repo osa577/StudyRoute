@@ -1,0 +1,25 @@
+.auth-layout { min-height:100vh; display:grid; grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); }
+.auth-brand-panel { background:var(--bg-sidebar); color:var(--text-sidebar); padding:clamp(24px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-12); }
+.auth-brand-panel .brand { padding:0; }
+.auth-brand-panel h1 { font-size:clamp(30px,4vw,48px); color:var(--text-inverse); max-width:12ch; }
+.auth-brand-panel p { max-width:42ch; color:var(--text-sidebar-muted); margin-top:var(--space-4); }
+.auth-points { list-style:none; padding:0; display:grid; gap:var(--space-3); margin:var(--space-6) 0; }
+.auth-points li { display:flex; gap:12px; align-items:center; }
+.auth-dot { width:10px; height:10px; border-radius:50%; background:#60A5FA; flex:none; }
+.auth-main { display:grid; place-items:center; padding:var(--space-8); }
+.auth-card { width:min(100%,460px); padding:var(--space-8); }
+.auth-card h1 { margin-bottom:var(--space-2); }
+.auth-card form { margin-top:var(--space-6); }
+.auth-card .btn-primary { width:100%; }
+.auth-footer { margin-top:var(--space-5); text-align:center; }
+.auth-feedback { margin:var(--space-4) 0; padding:12px; border-radius:var(--radius-md); background:var(--color-primary-soft); color:var(--feature-route-text); overflow-wrap:anywhere; }
+.auth-feedback[data-kind="error"] { background:var(--color-danger-soft); color:var(--color-danger-text); }
+.auth-feedback[data-kind="success"] { background:var(--color-success-soft); color:var(--color-success-text); }
+.auth-help { color:var(--text-secondary); font-size:var(--font-xs); }
+.profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-6); }
+.profile-grid .card { align-self:start; }
+.nav-logout { width:100%; border:0; background:transparent; text-align:left; font:inherit; }
+.nav-logout:hover { background:#334155; }
+[data-account-name] { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-width:850px) { .auth-layout { grid-template-columns:1fr; } .auth-brand-panel { padding:24px; gap:0; } .auth-brand-panel .auth-intro,.auth-brand-panel .auth-panel-footer { display:none; } .auth-main { padding:24px 16px; } .profile-grid { grid-template-columns:1fr; } }
+@media(max-width:480px) { .auth-card { padding:20px; } }

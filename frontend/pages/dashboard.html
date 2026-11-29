@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | StudyRoute</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/responsive.css"><link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="app-layout" data-page="dashboard" data-mode="live">
+<aside id="app-sidebar" class="app-sidebar"></aside><div class="nav-overlay"></div>
+<div class="app-main"><header class="app-header"></header>
+<main id="main" class="main-content">
+<div class="page-header"><div><h1>Dashboard</h1><p id="welcome" class="page-description">Your learning workspace.</p></div><button id="refresh" type="button" class="btn btn-outline">Refresh progress</button></div>
+<p id="feedback" class="alert alert-danger" role="alert" hidden></p>
+<p id="loading" class="loading-state" role="status">Loading your learning progress…</p>
+<div id="dashboard-content" hidden>
+<section class="dash-stats" aria-label="Learning statistics">
+<div class="card stat-card"><div class="stat-top"><span class="stat-label">Total subjects</span><span class="dash-icon" data-icon="book"></span></div><strong id="subjects-count" class="stat-value">—</strong></div>
+<div class="card stat-card"><div class="stat-top"><span class="stat-label">Total topics</span><span class="dash-icon" data-icon="route"></span></div><strong id="topics-count" class="stat-value">—</strong></div>
+<div class="card stat-card"><div class="stat-top"><span class="stat-label">Completed topics</span><span class="dash-icon dash-green" data-icon="check"></span></div><strong id="completed-count" class="stat-value">—</strong></div>
+<div class="card stat-card"><div class="stat-top"><span class="stat-label">Overall progress</span><span class="dash-icon" data-icon="chart"></span></div><strong id="percentage" class="stat-value">—</strong></div>
+</section>
+<div class="dash-panels">
+<section class="card"><div class="card-header"><div><h2>Learning overview</h2><p>Completion across all your topics.</p></div></div>
+<div class="dash-ring" id="ring"><div><strong id="ring-value">—</strong><span>Completed</span></div></div>
+<div class="dash-legend"><div><span><i class="dash-dot completed"></i>Completed</span><strong id="legend-completed">—</strong></div><div><span><i class="dash-dot ongoing"></i>In progress</span><strong id="legend-ongoing">—</strong></div><div><span><i class="dash-dot not-started"></i>Not started</span><strong id="legend-not-started">—</strong></div></div>
+<p id="empty-overall" class="dash-muted" hidden>No learning topics yet.</p></section>
+<section class="card"><div class="card-header"><div><h2>Subject progress</h2><p>Completion by subject.</p></div></div><div id="subject-list" class="dash-subjects"></div><p id="empty-subjects" class="empty-state" hidden>No subjects yet. Subject management will be available after Route Generator integration.</p></section>
+</div>
+<section class="dash-features" aria-label="Upcoming integrations">
+<article class="card dash-feature route"><span class="dash-icon" data-icon="route"></span><h2>Learning route</h2><p>Prerequisite-aware recommendations.</p><span class="badge badge-neutral">Integration pending</span></article>
+<article class="card dash-feature debt"><span class="dash-icon" data-icon="debt"></span><h2>Learning debt</h2><p>Identify learning gaps and recovery priorities.</p><span class="badge badge-neutral">Integration pending</span></article>
+<article class="card dash-feature simulator"><span class="dash-icon" data-icon="calendar"></span><h2>Study calendar &amp; simulator</h2><p>Upcoming sessions, academic tasks and alternative study plans.</p><span class="badge badge-neutral">Integration pending</span></article>
+</section>
+</div></main></div></div><div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="../assets/js/global.js" defer></script><script src="../assets/js/auth-api.js" defer></script><script src="../assets/js/dashboard.js" defer></script>
+</body></html>
