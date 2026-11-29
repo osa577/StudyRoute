@@ -30,7 +30,7 @@ export function createRouteApi({ fetchImpl = globalThis.fetch, getCsrfToken = ()
         }
         let response;
         try {
-            response = await fetchImpl(base + path, { method, headers, credentials: 'same-origin',
+            response = await fetchImpl(base + path, { method, headers, credentials: 'same-origin', cache: 'no-store',
                 ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
         } catch {
             throw new RouteApiError(0, 'NETWORK_ERROR', 'Unable to connect to StudyRoute.');
@@ -56,6 +56,11 @@ export function createRouteApi({ fetchImpl = globalThis.fetch, getCsrfToken = ()
         listTopics: () => request('/topics'),
         listSubjectTopics: subjectId => request('/subjects/' + id(subjectId) + '/topics'),
         getTopic: topicId => request('/topics/' + id(topicId)),
+        updateTopicProgress: (topicId, completionStatus) => {
+            if (!['NOT_STARTED','IN_PROGRESS','COMPLETED'].includes(completionStatus))
+                throw new TypeError('Invalid completion status');
+            return request('/topics/' + id(topicId) + '/progress', 'PATCH', { completionStatus });
+        },
         createTopic: (subjectId, body) => request('/subjects/' + id(subjectId) + '/topics', 'POST', topicBody(body)),
         updateTopic: (topicId, body) => request('/topics/' + id(topicId), 'PUT', topicBody(body)),
         deleteTopic: topicId => request('/topics/' + id(topicId), 'DELETE'),
@@ -77,4 +82,24 @@ export function createRouteApi({ fetchImpl = globalThis.fetch, getCsrfToken = ()
         getBlockedTopics: subjectId => request('/learning-routes/blocked-topics' + subjectScope(subjectId)),
         validateGraph: () => request('/learning-routes/validate')
     });
+}
+
+/** Obtain a fresh masked token through the shared authentication endpoint. */
+export async function getSharedCsrfToken(fetchImpl = globalThis.fetch) {
+    let response;
+    try {
+        response = await fetchImpl('/api/v1/auth/csrf', {
+            credentials: 'same-origin', cache: 'no-store', headers: {Accept: 'application/json'}
+        });
+    } catch { throw new RouteApiError(0, 'NETWORK_ERROR', 'Unable to connect to StudyRoute.'); }
+    let payload;
+    try { payload = await response.json(); } catch {
+        throw new RouteApiError(response.status, 'INVALID_RESPONSE', 'Unexpected security response.');
+    }
+    if (!response.ok || payload?.success !== true || payload.data?.headerName !== 'X-CSRF-TOKEN'
+        || typeof payload.data?.token !== 'string' || !payload.data.token.trim()) {
+        throw new RouteApiError(response.status, payload?.error?.code ?? 'CSRF_TOKEN_REQUIRED',
+            payload?.error?.message ?? 'Could not obtain a security token.');
+    }
+    return payload.data.token;
 }

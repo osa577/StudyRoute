@@ -69,6 +69,8 @@
   const available = live
     ? {
         dashboard: "dashboard.html",
+        subjects: "subjects-live.html",
+        route: "route-interactive-live.html",
         settings: "profile.html",
       }
     : {

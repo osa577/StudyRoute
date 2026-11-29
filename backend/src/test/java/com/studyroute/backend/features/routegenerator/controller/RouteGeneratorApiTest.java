@@ -7,6 +7,13 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
+import jakarta.servlet.Filter;
+import com.jayway.jsonpath.JsonPath;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,13 +38,15 @@ import static org.hamcrest.Matchers.nullValue;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 class RouteGeneratorApiTest {
     @Autowired WebApplicationContext context;
+    @Autowired @Qualifier("springSecurityFilterChain") Filter security;
     @Autowired JdbcTemplate jdbc;
     @Autowired SubjectService subjects;
     @Autowired TopicService topics;
     @Autowired TopicPrerequisiteService prerequisites;
 
     private final String fixture = "route-api-" + UUID.randomUUID();
-    private final String csrf = UUID.randomUUID().toString();
+    private static final String CSRF_HEADER = "X-CSRF-TOKEN";
+    private String csrf, otherCsrf;
     private boolean verifiedDatabase;
     private MockMvc mvc;
     private MockHttpSession ownerSession;
@@ -46,16 +55,18 @@ class RouteGeneratorApiTest {
     private static final String BASE = "/api/v1";
 
     @BeforeEach
-    void setup() {
+    void setup() throws Exception {
         assertEquals("studyroute", jdbc.queryForObject("SELECT DATABASE()", String.class),
                 "Run only against the local StudyRoute development database");
         verifiedDatabase = true;
-        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        mvc = MockMvcBuilders.webAppContextSetup(context).addFilters(security).build();
         owner = createStudent(fixture + "-owner@example.invalid");
         other = createStudent(fixture + "-other@example.invalid");
         subject = subjects.create(owner, "Programming", null).subjectId();
         ownerSession = session(owner);
         otherSession = session(other);
+        csrf = csrf(ownerSession);
+        otherCsrf = csrf(otherSession);
     }
 
     private long createStudent(String email) {
@@ -66,12 +77,19 @@ class RouteGeneratorApiTest {
     }
     private MockHttpSession session(long studentId) {
         var session = new MockHttpSession(context.getServletContext());
-        session.setAttribute(RouteSessionGuard.STUDENT_ATTRIBUTE, studentId);
-        session.setAttribute(RouteSessionGuard.CSRF_ATTRIBUTE, csrf);
+        var securityContext = SecurityContextHolder.createEmptyContext();
+        securityContext.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(studentId, null,
+                List.of(new SimpleGrantedAuthority("ROLE_STUDENT"))));
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
         return session;
     }
+    private String csrf(MockHttpSession session) throws Exception {
+        var result = mvc.perform(get(BASE + "/auth/csrf").session(session))
+                .andExpect(status().isOk()).andReturn();
+        return JsonPath.read(result.getResponse().getContentAsString(), "$.data.token");
+    }
     private MockHttpServletRequestBuilder write(MockHttpServletRequestBuilder request) {
-        return request.session(ownerSession).header(RouteSessionGuard.CSRF_HEADER, csrf);
+        return request.session(ownerSession).header(CSRF_HEADER, csrf);
     }
     private MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {
         return write(request).contentType(MediaType.APPLICATION_JSON).content(body);
@@ -107,7 +125,9 @@ class RouteGeneratorApiTest {
         mvc.perform(get(BASE + "/subjects").param("studentId", Long.toString(owner)))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.error.code").value("AUTHENTICATION_REQUIRED"));
-        mvc.perform(post(BASE + "/subjects").contentType(MediaType.APPLICATION_JSON).content("{"))
+        var anonymous = new MockHttpSession(context.getServletContext());
+        mvc.perform(post(BASE + "/subjects").session(anonymous).header(CSRF_HEADER, csrf(anonymous))
+                .contentType(MediaType.APPLICATION_JSON).content("{"))
                 .andExpect(status().isUnauthorized());
     }
     @Test
@@ -115,7 +135,7 @@ class RouteGeneratorApiTest {
         String body = "{\"subjectName\":\"Blocked\"}";
         mvc.perform(post(BASE + "/subjects").session(ownerSession).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.error.code").value("CSRF_VALIDATION_FAILED"));
-        mvc.perform(post(BASE + "/subjects").session(ownerSession).header(RouteSessionGuard.CSRF_HEADER, "incorrect")
+        mvc.perform(post(BASE + "/subjects").session(ownerSession).header(CSRF_HEADER, "incorrect")
                 .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isForbidden());
         assertEquals(1, subjects.findAll(owner).size());
     }
@@ -172,7 +192,7 @@ class RouteGeneratorApiTest {
         mvc.perform(get(BASE + "/subjects/{id}", subject).session(otherSession)).andExpect(status().isNotFound());
         mvc.perform(get(BASE + "/topics").session(otherSession).param("studentId", Long.toString(owner)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.length()").value(0));
-        mvc.perform(delete(BASE + "/topics/{id}", id).session(otherSession).header(RouteSessionGuard.CSRF_HEADER, csrf))
+        mvc.perform(delete(BASE + "/topics/{id}", id).session(otherSession).header(CSRF_HEADER, otherCsrf))
                 .andExpect(status().isNotFound());
         assertEquals("Private topic", topics.findById(owner, id).topicName());
     }
