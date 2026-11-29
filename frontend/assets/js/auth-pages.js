@@ -33,7 +33,7 @@
                     const {confirmPassword,...body} = data;
                     await api.register(body); form.reset(); goLogin('registered');
                 } else {
-                    await api.login(data); form.reset(); location.replace('profile.html');
+                    await api.login(data); form.reset(); location.replace('dashboard.html');
                 }
             });
         });
