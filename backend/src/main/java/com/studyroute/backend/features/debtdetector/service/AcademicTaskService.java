@@ -7,6 +7,7 @@ import com.studyroute.backend.features.debtdetector.model.AcademicTask;
 import com.studyroute.backend.features.debtdetector.model.TaskStatus;
 import com.studyroute.backend.features.debtdetector.model.TaskType;
 import com.studyroute.backend.features.debtdetector.repository.AcademicTaskRepository;
+import com.studyroute.backend.features.debtdetector.algorithm.AcademicTaskPrioritizer;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -17,22 +18,26 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+
 @Service
 public class AcademicTaskService {
 
     private final AcademicTaskRepository repository;
     private final SubjectReader subjectReader;
     private final TopicReader topicReader;
+    private final AcademicTaskPrioritizer taskPrioritizer;
 
     public AcademicTaskService(
-            AcademicTaskRepository repository,
-            SubjectReader subjectReader,
-            TopicReader topicReader) {
+        AcademicTaskRepository repository,
+        SubjectReader subjectReader,
+        TopicReader topicReader,
+        AcademicTaskPrioritizer taskPrioritizer) {
 
-        this.repository = repository;
-        this.subjectReader = subjectReader;
-        this.topicReader = topicReader;
-    }
+    this.repository = repository;
+    this.subjectReader = subjectReader;
+    this.topicReader = topicReader;
+    this.taskPrioritizer = taskPrioritizer;
+}
 
     @Transactional(readOnly = true)
     public List<AcademicTask> getTasks(
@@ -205,6 +210,20 @@ public class AcademicTaskService {
                 now.plus(days, ChronoUnit.DAYS)
         );
     }
+    
+    @Transactional(readOnly = true)
+    public List<AcademicTask> getPrioritizedTasks(long studentId) {
+
+    validateStudent(studentId);
+
+    List<AcademicTask> tasks =
+            repository.findAllByStudent(studentId);
+
+    return taskPrioritizer.prioritize(
+            tasks,
+            Instant.now()
+    );
+}
 
     private void validateRequest(
             long studentId,

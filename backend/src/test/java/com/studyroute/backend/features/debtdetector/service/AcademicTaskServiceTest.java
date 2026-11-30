@@ -9,6 +9,7 @@ import com.studyroute.backend.features.debtdetector.model.AcademicTask;
 import com.studyroute.backend.features.debtdetector.model.TaskStatus;
 import com.studyroute.backend.features.debtdetector.model.TaskType;
 import com.studyroute.backend.features.debtdetector.repository.AcademicTaskRepository;
+import com.studyroute.backend.features.debtdetector.algorithm.AcademicTaskPrioritizer;
 
 import java.time.Instant;
 import java.util.List;
@@ -39,7 +40,8 @@ class AcademicTaskServiceTest {
         service = new AcademicTaskService(
                 repository,
                 subjectReader,
-                topicReader
+                topicReader,
+                new AcademicTaskPrioritizer()
         );
 
         when(subjectReader.findById(1L, 10L))
