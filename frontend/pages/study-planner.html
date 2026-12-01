@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Calendar | StudyRoute</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/responsive.css"><link rel="stylesheet" href="../assets/css/auth.css"><link rel="stylesheet" href="../assets/css/what-if-simulator.css">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="app-layout" data-page="calendar" data-feature="simulator" data-mode="live">
+<aside id="app-sidebar" class="app-sidebar"></aside><div class="nav-overlay"></div>
+<div class="app-main"><header class="app-header"></header>
+<main id="main" class="main-content">
+<div class="page-header"><div><p class="page-kicker">What-If Study Route Simulator</p><h1 class="page-title">Study Calendar</h1><p class="page-description">Set when you can study, generate a prerequisite-aware daily or weekly schedule, and track your sessions.</p></div><a class="btn btn-outline" href="what-if-simulator.html">Try a what-if scenario</a></div>
+<p id="feedback" class="alert alert-danger" role="alert" hidden></p>
+
+<div class="sim-grid">
+<section class="card" aria-labelledby="availability-title">
+<div class="card-header"><div><h2 id="availability-title">Study availability</h2><p>Times you can study in the next two weeks. <span id="availability-total" class="sim-total"></span></p></div></div>
+<form id="availability-form" novalidate>
+<div class="sim-form-row">
+<div class="form-group"><label class="form-label" for="av-date">Date</label><input class="form-control" id="av-date" type="date" required></div>
+<div class="form-group"><label class="form-label" for="av-start">Start</label><input class="form-control" id="av-start" type="time" step="300" required></div>
+<div class="form-group"><label class="form-label" for="av-end">End</label><input class="form-control" id="av-end" type="time" step="300" required aria-describedby="av-end-hint"></div>
+</div>
+<p id="av-end-hint" class="sim-hint">Use 00:00 as the end time for midnight. Periods that cross midnight must be split.</p>
+<label class="sim-check"><input id="av-preferred" type="checkbox"> Preferred study time</label>
+<p id="av-error" class="form-error" role="alert" hidden></p>
+<div class="sim-actions"><button id="av-submit" class="btn btn-primary" type="submit">Add availability</button><button id="av-cancel" class="btn btn-secondary" type="button" hidden>Cancel edit</button></div>
+</form>
+<div id="availability-list" class="sim-mt" aria-live="polite"></div>
+<p id="availability-empty" class="empty-state" hidden>No availability in the next two weeks. Add the times you can study.</p>
+</section>
+
+<section class="card" aria-labelledby="generate-title">
+<div class="card-header"><div><h2 id="generate-title">Generate a schedule</h2><p>Creates a draft. Review it, then activate it.</p></div></div>
+<form id="generate-form" novalidate>
+<div class="form-group"><label class="form-label" for="gen-name">Schedule name</label><input class="form-control" id="gen-name" maxlength="200" required value="Weekly study plan"></div>
+<div class="sim-form-row sim-two">
+<div class="form-group"><label class="form-label" for="gen-start">Start date</label><input class="form-control" id="gen-start" type="date" required></div>
+<div class="form-group"><label class="form-label" for="gen-end">End date</label><input class="form-control" id="gen-end" type="date" required></div>
+</div>
+<fieldset class="form-group sim-fieldset"><legend class="form-label">Include</legend>
+<label class="sim-check"><input id="gen-topics" type="checkbox" checked> Learning topics</label>
+<label class="sim-check"><input id="gen-tasks" type="checkbox" checked> Academic tasks</label>
+<label class="sim-check"><input id="gen-recovery" type="checkbox" checked> Recovery activities</label>
+</fieldset>
+<p id="gen-error" class="form-error" role="alert" hidden></p>
+<button id="gen-submit" class="btn btn-primary" type="submit">Generate draft schedule</button>
+</form>
+<div id="gen-result" class="sim-stack sim-mt" aria-live="polite"></div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="schedule-title">
+<div class="card-header"><div><h2 id="schedule-title">Schedules</h2><p id="schedule-summary">Select a schedule to view its sessions.</p></div><div id="schedule-actions" class="sim-actions"></div></div>
+<div class="sim-toolbar">
+<div class="form-group"><label class="form-label" for="schedule-select">Schedule</label><select class="form-select" id="schedule-select"></select></div>
+<div class="form-group"><label class="form-label" for="view-mode">View</label><select class="form-select" id="view-mode"><option value="week">Weekly</option><option value="day">Daily</option></select></div>
+<div class="form-group" id="day-picker" hidden><label class="form-label" for="view-day">Day</label><input class="form-control" id="view-day" type="date"></div>
+</div>
+<p id="schedule-loading" class="loading-state" role="status" hidden>Loading sessions…</p>
+<div id="schedule-view" aria-live="polite"></div>
+<p id="schedule-empty" class="empty-state" hidden>No schedules yet. Add availability, then generate a schedule.</p>
+</section>
+</main></div></div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="../assets/js/global.js" defer></script><script src="../assets/js/auth-api.js" defer></script><script src="../assets/js/what-if-simulator-api.js" defer></script><script src="../assets/js/study-planner.js" defer></script>
+</body></html>

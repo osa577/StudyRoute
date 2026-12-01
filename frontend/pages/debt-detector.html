@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Learning Debt | StudyRoute</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/debt-detector.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-layout ld-workspace"
+     data-page="debt" data-mode="live" data-feature="debt">
+
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <div class="nav-overlay"></div>
+
+    <div class="app-main">
+        <header class="app-header"></header>
+
+        <main id="main" class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <span class="ld-feature-label">Learning Debt &amp; Recovery</span>
+                    <h1>Learning Debt Detector</h1>
+                    <p class="page-description">
+                        Identify foundational learning gaps and their downstream impact.
+                    </p>
+                </div>
+
+                <button id="analyze" class="btn btn-primary" type="button">
+                    Analyze learning debt
+                </button>
+            </div>
+
+            <nav class="ld-navigation" aria-label="Debt detector workspace">
+                <a class="btn btn-outline" href="academic-tasks.html">Academic Tasks</a>
+                <a class="btn btn-outline" href="debt-detector.html"
+                   aria-current="page">Learning Debt</a>
+                <a class="btn btn-outline" href="recovery-planner.html">Recovery Planner</a>
+            </nav>
+
+            <p id="feedback" class="alert alert-danger" role="alert" hidden></p>
+
+            <p id="loading" class="loading-state" role="status">
+                Analyzing learning progress...
+            </p>
+
+            <div id="workspace" hidden>
+
+                <section class="ld-stats" aria-label="Learning debt statistics">
+
+                    <article class="card stat-card">
+                        <div class="ld-stat-header">
+                            <span class="ld-stat-label">Debt topics</span>
+                            <span class="ld-stat-icon" data-icon="debt"></span>
+                        </div>
+                        <strong id="debt-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="ld-stat-header">
+                            <span class="ld-stat-label">Eligible activities</span>
+                            <span class="ld-stat-icon" data-icon="check"></span>
+                        </div>
+                        <strong id="eligible-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="ld-stat-header">
+                            <span class="ld-stat-label">Blocked activities</span>
+                            <span class="ld-stat-icon" data-icon="lock"></span>
+                        </div>
+                        <strong id="blocked-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="ld-stat-header">
+                            <span class="ld-stat-label">Recovery workload</span>
+                            <span class="ld-stat-icon" data-icon="recovery"></span>
+                        </div>
+                        <strong id="workload" class="ld-stat-value">0m</strong>
+                    </article>
+
+                </section>
+
+                <section class="card ld-section">
+                    <div class="card-header">
+                        <div>
+                            <h2>Analysis scope</h2>
+                            <p class="ld-muted">
+                                Leave subject IDs empty to analyze all subjects.
+                                Required cross-subject prerequisites are included.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ld-toolbar">
+                        <div class="form-group">
+                            <label for="subject-scope">Subject IDs (optional)</label>
+                            <input id="subject-scope" class="form-control"
+                                   placeholder="Example: 1, 2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority-filter">Priority category</label>
+                            <select id="priority-filter" class="form-control">
+                                <option value="ALL">All categories</option>
+                                <option value="CRITICAL">Critical</option>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="LOW">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ld-section">
+                    <div class="page-header">
+                        <div>
+                            <h2>Detected learning debt</h2>
+                            <p class="ld-muted">
+                                Ranked by the custom Binary Min-Heap priority model.
+                            </p>
+                        </div>
+                        <a href="recovery-planner.html" class="btn btn-primary">
+                            Open recovery planner
+                        </a>
+                    </div>
+
+                    <div id="debt-cards" class="ld-cards"></div>
+
+                    <p id="empty" class="card empty-state" hidden>
+                        No learning debt matches your current analysis.
+                    </p>
+                </section>
+
+                <section class="card ld-section">
+                    <h2>How recovery priority is calculated</h2>
+                    <p class="ld-muted">
+                        Lower priority keys represent more important recovery activities.
+                        Unknown confidence is excluded and remaining weights are normalized.
+                    </p>
+
+                    <div class="ld-detail-grid">
+
+                        <div>
+                            <span class="ld-muted">Deadline urgency</span>
+                            <strong>35%</strong>
+                            <div class="ld-meter"><span style="width:35%"></span></div>
+                        </div>
+
+                        <div>
+                            <span class="ld-muted">Academic importance</span>
+                            <strong>25%</strong>
+                            <div class="ld-meter"><span style="width:25%"></span></div>
+                        </div>
+
+                        <div>
+                            <span class="ld-muted">Dependency impact</span>
+                            <strong>25%</strong>
+                            <div class="ld-meter"><span style="width:25%"></span></div>
+                        </div>
+
+                        <div>
+                            <span class="ld-muted">Confidence deficit</span>
+                            <strong>15%</strong>
+                            <div class="ld-meter"><span style="width:15%"></span></div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<dialog id="impact-dialog" class="ld-dialog" aria-labelledby="impact-title">
+    <h2 id="impact-title">Dependency impact</h2>
+    <p id="impact-summary"></p>
+    <ul id="impact-list"></ul>
+
+    <div class="ld-dialog-footer">
+        <button id="close-impact" class="btn btn-outline" type="button">
+            Close
+        </button>
+    </div>
+</dialog>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<script src="../assets/js/global.js" defer></script>
+<script src="../assets/js/auth-api.js" defer></script>
+<script src="../assets/js/debt-detector-api.js" defer></script>
+<script src="../assets/js/debt-detector.js" defer></script>
+
+</body>
+</html>

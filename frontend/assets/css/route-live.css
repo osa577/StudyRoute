@@ -1,0 +1,7 @@
+.lr-live-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); }
+.lr-live-actions a { text-decoration:none; }
+.lr-live-subjects { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-4); }
+.lr-live-note { margin-top:var(--space-3); }
+#live-blocked-list { padding-left:var(--space-5); overflow-wrap:anywhere; }
+#live-content td { overflow-wrap:anywhere; }
+@media(max-width:639px) { .lr-live-actions { width:100%; } .lr-live-actions>* { flex:1; } }

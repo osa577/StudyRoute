@@ -1,0 +1,316 @@
+/* StudyRoute Debt Detector — Master UI V3.0 */
+
+.ld-workspace {
+    --ld-accent: #16A34A;
+    --ld-accent-soft: #F0FDF4;
+}
+
+.ld-feature-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #166534;
+    background: var(--ld-accent-soft);
+    border: 1px solid #BBF7D0;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.ld-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.ld-navigation a {
+    text-decoration: none;
+}
+
+.ld-navigation [aria-current="page"] {
+    color: #166534;
+    border-color: #16A34A;
+    background: #F0FDF4;
+}
+
+.ld-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ld-stat-label {
+    color: var(--text-secondary, #475569);
+    font-size: 14px;
+}
+
+.ld-stat-value {
+    display: block;
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-primary, #0F172A);
+}
+
+.ld-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #F0FDF4;
+    color: #16A34A;
+}
+
+.ld-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ld-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ld-toolbar > .form-group {
+    flex: 1;
+    min-width: 160px;
+    margin: 0;
+}
+
+.ld-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ld-full-width {
+    grid-column: 1 / -1;
+}
+
+.ld-table-scroll {
+    overflow-x: auto;
+}
+
+.ld-table-scroll table {
+    width: 100%;
+    min-width: 780px;
+}
+
+.ld-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.ld-muted {
+    color: var(--text-secondary, #475569);
+    font-size: 13px;
+}
+
+.ld-section {
+    margin-bottom: 24px;
+}
+
+.ld-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ld-debt-card {
+    border-left: 3px solid #16A34A;
+}
+
+.ld-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ld-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.ld-detail-grid strong {
+    display: block;
+    margin-top: 4px;
+}
+
+.ld-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.ld-priority {
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.ld-critical {
+    background: #FEF2F2;
+    color: #991B1B;
+}
+
+.ld-high {
+    background: #FFFBEB;
+    color: #92400E;
+}
+
+.ld-medium {
+    background: #EFF6FF;
+    color: #1D4ED8;
+}
+
+.ld-low {
+    background: #F1F5F9;
+    color: #475569;
+}
+
+.ld-meter {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: #E2E8F0;
+    margin-top: 8px;
+}
+
+.ld-meter > span {
+    display: block;
+    height: 100%;
+    background: #16A34A;
+    border-radius: inherit;
+}
+
+.ld-plan-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.ld-plan-list {
+    display: grid;
+    gap: 12px;
+}
+
+.ld-plan-button {
+    width: 100%;
+    text-align: left;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: inherit;
+    cursor: pointer;
+}
+
+.ld-plan-button:hover,
+.ld-plan-button[aria-pressed="true"] {
+    border-color: #16A34A;
+    background: #F0FDF4;
+}
+
+.ld-plan-button:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+}
+
+.ld-plan-button strong,
+.ld-plan-button span {
+    display: block;
+}
+
+.ld-recovery-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.ld-recovery-item:last-child {
+    border-bottom: 0;
+}
+
+.ld-blocked {
+    color: #92400E;
+    background: #FFFBEB;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.ld-dialog {
+    width: min(680px, calc(100% - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #0F172A;
+    padding: 24px;
+}
+
+.ld-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.ld-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ld-workspace [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .ld-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ld-plan-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .ld-form-grid,
+    .ld-cards,
+    .ld-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ld-toolbar {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 400px) {
+    .ld-stats {
+        grid-template-columns: 1fr;
+    }
+}
