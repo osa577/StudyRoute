@@ -71,6 +71,8 @@
         dashboard: "dashboard.html",
         subjects: "subjects-live.html",
         route: "route-interactive-live.html",
+        calendar: "study-planner.html",
+        simulator: "what-if-simulator.html",
         settings: "profile.html",
       }
     : {
@@ -174,7 +176,11 @@
                         ? "Settings"
                         : page === "dashboard"
                           ? "Dashboard"
-                          : "StudyRoute"
+                          : page === "calendar"
+                            ? "Study Calendar"
+                            : page === "simulator"
+                              ? "What-If Simulator"
+                              : "StudyRoute"
                 }</strong>
             </div>
         </div>
@@ -201,7 +207,6 @@
   function closeDrawer(restore = true) {
     layout.classList.remove("drawer-open");
     mobile.setAttribute("aria-expanded", "false");
-
     main.inert = false;
 
     if (restore) mobile.focus();
@@ -209,11 +214,8 @@
 
   mobile.addEventListener("click", () => {
     layout.classList.add("drawer-open");
-
     mobile.setAttribute("aria-expanded", "true");
-
     main.inert = true;
-
     sidebar.querySelector("a")?.focus();
   });
 
@@ -223,7 +225,6 @@
     const collapsed = layout.classList.toggle("sidebar-collapsed");
 
     desktop.setAttribute("aria-expanded", String(!collapsed));
-
     desktop.setAttribute(
       "aria-label",
       collapsed ? "Expand sidebar" : "Collapse sidebar",
@@ -246,7 +247,6 @@
         (!event.shiftKey && document.activeElement === links.at(-1))
       ) {
         event.preventDefault();
-
         (event.shiftKey ? links.at(-1) : links[0])?.focus();
       }
     }
@@ -279,7 +279,6 @@
       if (!candidate) break;
 
       candidate.remove();
-
       existing.splice(existing.indexOf(candidate), 1);
     }
 
@@ -312,19 +311,13 @@
     };
 
     close.addEventListener("click", remove);
-
     toast.addEventListener("pointerenter", clear);
-
     toast.addEventListener("pointerleave", schedule);
-
     toast.addEventListener("focusin", clear);
-
     toast.addEventListener("focusout", () => queueMicrotask(schedule));
 
     toast.append(text, close);
-
     toastRegion.append(toast);
-
     schedule();
   }
 

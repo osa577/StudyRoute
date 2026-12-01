@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What-If Simulator | StudyRoute</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/responsive.css"><link rel="stylesheet" href="../assets/css/auth.css"><link rel="stylesheet" href="../assets/css/what-if-simulator.css">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="app-layout" data-page="simulator" data-feature="simulator" data-mode="live">
+<aside id="app-sidebar" class="app-sidebar"></aside><div class="nav-overlay"></div>
+<div class="app-main"><header class="app-header"></header>
+<main id="main" class="main-content">
+<div class="page-header"><div><p class="page-kicker">What-If Study Route Simulator</p><h1 class="page-title">What-If Simulator</h1><p class="page-description">Explore missed sessions, changed availability or new deadlines without touching your real plan. Nothing changes until you accept a simulated schedule.</p></div><a class="btn btn-outline" href="study-planner.html">Open study calendar</a></div>
+<p id="feedback" class="alert alert-danger" role="alert" hidden></p>
+<p id="no-schedule" class="alert alert-info" hidden>You need a draft or active schedule first. Create one in the <a href="study-planner.html">study calendar</a>.</p>
+
+<div class="sim-grid">
+<section class="card" aria-labelledby="new-title">
+<div class="card-header"><div><h2 id="new-title">New scenario</h2><p>Describe what might happen.</p></div></div>
+<form id="scenario-form" novalidate>
+<div class="form-group"><label class="form-label" for="sc-base">Original schedule</label><select class="form-select" id="sc-base" required></select></div>
+<div class="form-group"><label class="form-label" for="sc-name">Scenario title</label><input class="form-control" id="sc-name" maxlength="200" required placeholder="e.g. Missed Monday study session"></div>
+<div class="sim-form-row sim-two">
+<div class="form-group"><label class="form-label" for="sc-type">Scenario type</label>
+<select class="form-select" id="sc-type">
+<option value="MISSED_SESSION">Missed study sessions</option>
+<option value="REDUCED_AVAILABILITY">Reduced availability</option>
+<option value="INCREASED_AVAILABILITY">Increased availability</option>
+<option value="DEADLINE_CHANGE">Changed deadlines</option>
+<option value="COMBINED">Combined changes</option>
+</select></div>
+<div class="form-group"><label class="form-label" for="sc-desc">Description (optional)</label><input class="form-control" id="sc-desc" maxlength="2000"></div>
+</div>
+
+<fieldset id="part-missed" class="form-group sim-fieldset"><legend class="sim-section-title">Sessions you would miss</legend>
+<div id="missed-list" class="sim-missed-list"></div><p id="missed-empty" class="sim-hint" hidden>This schedule has no planned sessions.</p></fieldset>
+
+<fieldset id="part-availability" class="form-group sim-fieldset"><legend class="sim-section-title">Hypothetical availability</legend>
+<p class="sim-hint">Each date you add replaces that day's availability completely. Leave a date with no periods for "no study time".</p>
+<div id="override-list"></div>
+<button id="add-override" type="button" class="btn btn-secondary">Add a date</button></fieldset>
+
+<fieldset id="part-deadline" class="form-group sim-fieldset"><legend class="sim-section-title">Hypothetical deadlines</legend>
+<p class="alert alert-info">Deadline scenarios use academic tasks from the Learning Debt module. They become available after that integration.</p>
+<div id="deadline-list"></div>
+<button id="add-deadline" type="button" class="btn btn-secondary">Add a deadline change</button></fieldset>
+
+<p id="sc-error" class="form-error" role="alert" hidden></p>
+<button id="sc-submit" class="btn btn-primary" type="submit">Run simulation</button>
+</form>
+</section>
+
+<section class="card" aria-labelledby="list-title">
+<div class="card-header"><div><h2 id="list-title">Scenarios</h2><p>Your hypothetical plans. Select one to compare.</p></div></div>
+<div id="scenario-list" class="sim-scenarios"></div>
+<p id="scenario-empty" class="empty-state" hidden>No scenarios yet.</p>
+</section>
+</div>
+
+<section id="results" class="card sim-results" aria-labelledby="results-title" hidden>
+<div class="card-header"><div><h2 id="results-title">Comparison</h2><p id="results-subtitle"></p></div><div id="results-actions" class="sim-actions"></div></div>
+<p id="preview-banner" class="alert alert-warning" role="status">Preview only — this simulated schedule has not been applied. Your original schedule and data are unchanged.</p>
+<p id="stale-banner" class="alert alert-danger" role="alert" tabindex="-1" hidden></p>
+<div id="comparison" class="sim-flow"></div>
+</section>
+</main></div></div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="../assets/js/global.js" defer></script><script src="../assets/js/auth-api.js" defer></script><script src="../assets/js/what-if-simulator-api.js" defer></script><script src="../assets/js/what-if-simulator.js" defer></script>
+</body></html>
