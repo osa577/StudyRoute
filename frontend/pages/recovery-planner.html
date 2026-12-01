@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Recovery Planner | StudyRoute</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/debt-detector.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-layout ld-workspace"
+     data-page="recovery" data-mode="live" data-feature="debt">
+
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <div class="nav-overlay"></div>
+
+    <div class="app-main">
+        <header class="app-header"></header>
+
+        <main id="main" class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <span class="ld-feature-label">Learning Debt &amp; Recovery</span>
+                    <h1>Recovery Planner</h1>
+                    <p class="page-description">
+                        Build and manage prioritized learning recovery plans.
+                    </p>
+                </div>
+
+                <button id="new-plan" class="btn btn-primary" type="button">
+                    + Generate recovery plan
+                </button>
+            </div>
+
+            <nav class="ld-navigation" aria-label="Debt detector workspace">
+                <a class="btn btn-outline" href="academic-tasks.html">Academic Tasks</a>
+                <a class="btn btn-outline" href="debt-detector.html">Learning Debt</a>
+                <a class="btn btn-outline" href="recovery-planner.html"
+                   aria-current="page">Recovery Planner</a>
+            </nav>
+
+            <p id="feedback" class="alert alert-danger" role="alert" hidden></p>
+
+            <p id="loading" class="loading-state" role="status">
+                Loading recovery plans...
+            </p>
+
+            <div id="workspace" hidden>
+
+                <section class="ld-stats" aria-label="Recovery plan statistics">
+
+                    <article class="card stat-card">
+                        <span class="ld-stat-label">Saved plans</span>
+                        <strong id="plan-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <span class="ld-stat-label">Active plans</span>
+                        <strong id="active-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <span class="ld-stat-label">Completed plans</span>
+                        <strong id="completed-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                    <article class="card stat-card">
+                        <span class="ld-stat-label">Draft plans</span>
+                        <strong id="draft-count" class="ld-stat-value">0</strong>
+                    </article>
+
+                </section>
+
+                <div class="ld-plan-layout">
+
+                    <section class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Recovery plans</h2>
+                                <p class="ld-muted">Select a saved plan.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plan-filter">Plan status</label>
+                            <select id="plan-filter" class="form-control">
+                                <option value="ALL">All plans</option>
+                                <option value="DRAFT">Draft</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="ARCHIVED">Archived</option>
+                            </select>
+                        </div>
+
+                        <div id="plan-list" class="ld-plan-list"></div>
+
+                        <p id="no-plans" class="empty-state" hidden>
+                            No matching recovery plans.
+                        </p>
+
+                    </section>
+
+                    <section class="card">
+
+                        <div id="no-selection" class="empty-state">
+                            Select a recovery plan or generate a new one.
+                        </div>
+
+                        <div id="plan-details" hidden></div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<dialog id="plan-dialog" class="ld-dialog" aria-labelledby="dialog-title">
+
+    <h2 id="dialog-title">Generate recovery plan</h2>
+
+    <p class="ld-muted">
+        Recovery activities are generated using weighted priority,
+        the custom Binary Min-Heap and prerequisite eligibility.
+    </p>
+
+    <form id="plan-form">
+
+        <div class="form-group">
+            <label for="plan-title">Plan title</label>
+            <input id="plan-title" name="planTitle"
+                   class="form-control" maxlength="200" required>
+        </div>
+
+        <div class="form-group">
+            <label for="subject-ids">Subject IDs (optional)</label>
+            <input id="subject-ids" name="subjectIds"
+                   class="form-control" placeholder="Example: 1, 2">
+            <p class="ld-muted">Leave blank to include all subjects.</p>
+        </div>
+
+        <p id="dialog-error" class="alert alert-danger" role="alert" hidden></p>
+
+        <div class="ld-dialog-footer">
+            <button id="close-dialog" type="button"
+                    class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+                Generate plan
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<script src="../assets/js/global.js" defer></script>
+<script src="../assets/js/auth-api.js" defer></script>
+<script src="../assets/js/debt-detector-api.js" defer></script>
+<script src="../assets/js/recovery-planner.js" defer></script>
+
+</body>
+</html>
