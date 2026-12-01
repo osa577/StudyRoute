@@ -71,6 +71,8 @@
         dashboard: "dashboard.html",
         subjects: "subjects-live.html",
         route: "route-interactive-live.html",
+        debt: "debt-detector.html",
+        recovery: "recovery-planner.html",
         calendar: "study-planner.html",
         simulator: "what-if-simulator.html",
         settings: "profile.html",
